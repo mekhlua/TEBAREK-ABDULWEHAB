@@ -1,0 +1,49 @@
+/* Core Styling & Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #05050a;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e1e2d;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+}
+
+/* Vertical Slideshow Animations */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateY(100%); /* Start from bottom */
+    transition: all 1s ease-in-out;
+}
+
+.slide.slide-active {
+    opacity: 1;
+    transform: translateY(0); /* Move to center */
+}
+
+.slide.slide-exit {
+    opacity: 0;
+    transform: translateY(-100%); /* Exit to top */
+}
+
+/* Video Player Overlays */
+.play-overlay {
+    background: rgba(0, 0, 0, 0.4);
+}
+.playing .play-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+.playing video {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
